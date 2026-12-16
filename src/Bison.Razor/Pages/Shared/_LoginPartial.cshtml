@@ -6,8 +6,8 @@
     @if (SignInManager.IsSignedIn(User))
     {
         <a href="/obs/@Uri.EscapeDataString(User.Identity?.Name ?? string.Empty)">My Observations</a>
-        <span>Signed in as @User.Identity?.Name</span>
         <a href="/about"> About Me</a>
+        <span>Signed in as @User.Identity?.Name</span>
         <form method="post" action="/Identity/Account/Logout?returnUrl=%2Fobs">
             @Html.AntiForgeryToken()
             <button type="submit">Log out</button>
