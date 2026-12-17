@@ -1,5 +1,7 @@
 ﻿using System.Security.Claims;
+using Bison.Domain;
 using Bison.Razor.ViewModels;
+using Bison.Service;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -35,7 +37,7 @@ public class UserTimelineModel : PageModel
 		return Page();
 	}
 
-	[RequestSizeLimit(PostRepository.MaxImageBytes + 64 * 1024)]
+	[RequestSizeLimit(Constants.MaxImageBytes + 64 * 1024)]
 	public async Task<IActionResult> OnPostObservationAsync(string author, ObservationInput input)
 	{
 		var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -46,14 +48,25 @@ public class UserTimelineModel : PageModel
 
 		if (ModelState.IsValid)
 		{
+			var stream = input.Image?.OpenReadStream();
+
 			try
 			{
-				await _service.AddObservationAsync(userId, input);
+				await _service.AddObservationAsync(
+					userId,
+					input.Text,
+					input.TaxonId!.Value,
+					stream
+				);
 				return RedirectToPage(new { author });
 			}
 			catch (ArgumentException e)
 			{
 				ModelState.AddModelError(string.Empty, e.Message);
+			}
+			finally
+			{
+				stream?.Dispose();
 			}
 		}
 

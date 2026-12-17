@@ -21,5 +21,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\src\Bison.Razor\Bison.Razor.csproj" />
+		<ProjectReference Include="..\..\src\Bison.Repository\Bison.Repository.csproj" />
 	</ItemGroup>
 </Project>

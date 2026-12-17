@@ -1,8 +1,8 @@
-class {:extern "Bison.Razor.DBObjects.Taxon"} Taxon {
+class {:extern "Bison.Domain.DBObjects.Taxon"} Taxon {
   function {:extern} isSubtaxon(ancestor: Taxon): bool
 }
 
-class {:extern "Bison.Razor.DBObjects.Observation"} Observation {
+class {:extern "Bison.Domain.DBObjects.Observation"} Observation {
   function {:extern} getTaxon(): Taxon
 }
 

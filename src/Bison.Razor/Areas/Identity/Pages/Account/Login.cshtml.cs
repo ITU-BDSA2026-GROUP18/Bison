@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using Bison.Razor.DBObjects;
+using Bison.Domain.DBObjects;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
