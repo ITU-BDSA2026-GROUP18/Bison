@@ -8,24 +8,45 @@ Built with ASP.NET Core 8 Razor Pages, Entity Framework Core (SQLite) and ASP.NE
 
 ## Layout
 
+The code follows an onion architecture. Each layer is its own project, and project references only point inward:
+
+```text
+Bison.Razor  ──►  Bison.Service  ──►  Bison.Domain
+     │                                     ▲
+     └──────►  Bison.Repository  ──────────┘
+```
+
+| Layer | Project | Purpose |
+| --- | --- | --- |
+| Domain | `src/Bison.Domain` | Entities, repository interfaces, domain logic. No dependencies on other layers |
+| Repository | `src/Bison.Repository` | EF Core data access: implements the Domain repository interfaces |
+| Service | `src/Bison.Service` | Application logic: maps entities to view models for the pages. Depends on the Domain interfaces only |
+| UI | `src/Bison.Razor` | Razor Pages web app and composition root (wires implementations to interfaces in `Program.cs`) |
+
 | Path | Purpose |
 | --- | --- |
-| `src/Bison.Razor` | The web app |
+| `Bison.slnx` | Solution containing all projects |
+| `src/Bison.Domain/DBObjects/` | Entities: `User`, `Post` (base), `Observation`, `Comment`, `Proposal`, `Taxon`, `Follow`, `ObservationLike` |
+| `src/Bison.Domain/IPostRepository.cs`, `IUserRepository.cs` | Repository interfaces |
+| `src/Bison.Domain/ObservationFilter.cs` | Taxon filtering, backed by the Dafny-generated code |
+| `src/Bison.Domain/Constants.cs` | Shared constants (deleted-user id, max image size) |
+| `src/Bison.Repository/BisonDbContext.cs` | EF Core context (`IdentityDbContext<User>`) and table/column mappings |
+| `src/Bison.Repository/PostRepository.cs`, `UserRepository.cs` | Repository implementations |
+| `src/Bison.Repository/DbInitializer.cs` | Seed data (users, taxa, observations, comments, proposals) |
+| `src/Bison.Repository/Migrations/` | EF Core migrations |
+| `src/Bison.Service/BisonService.cs` | `ObservationService` and its view models |
+| `src/Bison.Service/UserService.cs` | `UserService`: profiles and follows |
+| `src/Bison.Service/ImageSniffer.cs` | Detects uploaded image type from magic bytes |
 | `src/Bison.Razor/Program.cs` | Startup: DI, database setup/seeding, Identity, middleware |
-| `src/Bison.Razor/BisonDbContext.cs` | EF Core context (`IdentityDbContext<User>`) and table/column mappings |
-| `src/Bison.Razor/DBObjects/` | Entities: `User`, `Post` (base), `Observation`, `Comment`, `Proposal`, `Taxon` |
-| `src/Bison.Razor/PostRepository.cs` | Data access (`IPostRepository`) |
-| `src/Bison.Razor/BisonService.cs` | `ObservationService`: maps entities to view models for the pages |
-| `src/Bison.Razor/ObservationFilter.cs` | Taxon filtering, backed by the Dafny-generated code |
-| `src/Bison.Razor/DbInitializer.cs` | Seed data (users, taxa, observations, comments, proposals) |
 | `src/Bison.Razor/Pages/` | Razor pages and shared layout/nav (`Shared/_Layout`, `Shared/_LoginPartial`) |
+| `src/Bison.Razor/ViewModels/` | Form input models (`CommentInput`, `ObservationInput`) |
 | `src/Bison.Razor/Areas/Identity/Pages/Account/` | Custom `Login` and `Register` pages (other Identity pages come from the default Identity UI) |
-| `src/Bison.Razor/Migrations/` | EF Core migrations |
 | `dafny/` | Formally verified observation-by-taxon filter (`.dfy`) and its translated C# |
 | `data/taxon.csv` | Taxon source data |
 | `src/Database/` | Legacy SQL schema/dumps and `initDB.sh` |
 | `tests/API.Tests` | Integration tests using `WebApplicationFactory` against `tests/data/apitestdata.db` |
 | `tests/ObservationFilter.Tests` | Unit tests for the taxon filter |
+| `tests/Repository.Tests` | Tests for the repositories and `ObservationService` |
 
 ### Data model
 
@@ -49,7 +70,7 @@ Built with ASP.NET Core 8 Razor Pages, Entity Framework Core (SQLite) and ASP.NE
 
 ## Requirements
 
-- .NET 8 SDK
+- .NET 8 SDK (building `Bison.slnx` directly needs SDK 9.0.200 or newer; the per-project commands work with 8)
 - To rebuild the Dafny filter: `dotnet tool restore` and `z3` installed
 
 ## Build and run
@@ -81,13 +102,15 @@ The `http` launch profile serves on `http://localhost:5273`; the `https` profile
 ## Tests
 
 ```bash
+dotnet test Bison.slnx                 # all tests
 dotnet test tests/API.Tests/
 dotnet test tests/ObservationFilter.Tests/
+dotnet test tests/Repository.Tests/
 ```
 
 ### Dafny filter
 
-The filter in `dafny/ObservationTaxonFilter.dfy` is verified and translated to C#, which is compiled into the web app:
+The filter in `dafny/ObservationTaxonFilter.dfy` is verified and translated to C#, which is compiled into `Bison.Domain`:
 
 ```bash
 cd dafny
