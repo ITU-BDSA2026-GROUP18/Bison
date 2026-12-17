@@ -1,3 +1,5 @@
+namespace Bison.Repository;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 

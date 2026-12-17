@@ -1,8 +1,7 @@
-namespace Bison.Razor.DBObjects;
+namespace Bison.Domain.DBObjects;
 
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using SQLitePCL;
 
 [Table("post")]
 public abstract class Post

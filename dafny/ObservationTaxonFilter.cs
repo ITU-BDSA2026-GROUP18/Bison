@@ -21,12 +21,12 @@ function FilterBy(root: Taxon, obs: seq<Observation>): seq<Observation>
     var o: Observation := obs[0]; if o.getTaxon().isSubtaxon(root) then [o] + FilterBy(root, obs[1..]) else FilterBy(root, obs[1..])
 }
 
-class {:extern ""Bison.Razor.DBObjects.Taxon""} Taxon {
+class {:extern ""Bison.Domain.DBObjects.Taxon""} Taxon {
   function {:extern} isSubtaxon(ancestor: Taxon): bool
     decreases ancestor
 }
 
-class {:extern ""Bison.Razor.DBObjects.Observation""} Observation {
+class {:extern ""Bison.Domain.DBObjects.Observation""} Observation {
   function {:extern} getTaxon(): Taxon
 }
 ")]
@@ -5707,24 +5707,24 @@ internal static class FuncExtensions {
 namespace _module {
 
   public partial class __default {
-    public static Dafny.ISequence<Bison.Razor.DBObjects.Observation> FilterBy(Bison.Razor.DBObjects.Taxon root, Dafny.ISequence<Bison.Razor.DBObjects.Observation> obs)
+    public static Dafny.ISequence<Bison.Domain.DBObjects.Observation> FilterBy(Bison.Domain.DBObjects.Taxon root, Dafny.ISequence<Bison.Domain.DBObjects.Observation> obs)
     {
-      Dafny.ISequence<Bison.Razor.DBObjects.Observation> _0___accumulator = Dafny.Sequence<Bison.Razor.DBObjects.Observation>.FromElements();
+      Dafny.ISequence<Bison.Domain.DBObjects.Observation> _0___accumulator = Dafny.Sequence<Bison.Domain.DBObjects.Observation>.FromElements();
     TAIL_CALL_START: ;
       if ((new BigInteger((obs).Count)).Sign == 0) {
-        return Dafny.Sequence<Bison.Razor.DBObjects.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Razor.DBObjects.Observation>.FromElements());
+        return Dafny.Sequence<Bison.Domain.DBObjects.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Domain.DBObjects.Observation>.FromElements());
       } else {
-        Bison.Razor.DBObjects.Observation _1_o = (obs).Select(BigInteger.Zero);
+        Bison.Domain.DBObjects.Observation _1_o = (obs).Select(BigInteger.Zero);
         if (((_1_o).getTaxon()).isSubtaxon(root)) {
-          _0___accumulator = Dafny.Sequence<Bison.Razor.DBObjects.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Razor.DBObjects.Observation>.FromElements(_1_o));
-          Bison.Razor.DBObjects.Taxon _in0 = root;
-          Dafny.ISequence<Bison.Razor.DBObjects.Observation> _in1 = (obs).Drop(BigInteger.One);
+          _0___accumulator = Dafny.Sequence<Bison.Domain.DBObjects.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Domain.DBObjects.Observation>.FromElements(_1_o));
+          Bison.Domain.DBObjects.Taxon _in0 = root;
+          Dafny.ISequence<Bison.Domain.DBObjects.Observation> _in1 = (obs).Drop(BigInteger.One);
           root = _in0;
           obs = _in1;
           goto TAIL_CALL_START;
         } else {
-          Bison.Razor.DBObjects.Taxon _in2 = root;
-          Dafny.ISequence<Bison.Razor.DBObjects.Observation> _in3 = (obs).Drop(BigInteger.One);
+          Bison.Domain.DBObjects.Taxon _in2 = root;
+          Dafny.ISequence<Bison.Domain.DBObjects.Observation> _in3 = (obs).Drop(BigInteger.One);
           root = _in2;
           obs = _in3;
           goto TAIL_CALL_START;

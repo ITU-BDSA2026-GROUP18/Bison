@@ -1,15 +1,14 @@
-using System;
-using Bison.Razor.DBObjects;
+namespace Bison.Repository;
 
-public static class DeletedUserid
-{
-    public const string deletedUserId = "11";
-}
+using System;
+using Bison.Domain;
+using Bison.Domain.DBObjects;
+
 public static class DbInitializer
 {
     public static void SeedDatabase(BisonDbContext bisonContext)
     {
-        string deletedUserId = DeletedUserid.deletedUserId;
+        string deletedUserId = Constants.DeletedUserID;
         if (!(bisonContext.Users.Any() && bisonContext.Posts.Any()))
         {
             // Taxons, the parent of Pelecaniformes is null.

@@ -1,5 +1,6 @@
-using Bison.Razor.DBObjects;
-using Bison.Razor.ViewModels;
+namespace Bison.Domain;
+
+using Bison.Domain.DBObjects;
 
 public record LikeResult(bool Liked, int Likes);
 
@@ -29,7 +30,7 @@ public interface IPostRepository
 
 	List<Proposal> GetProposalsByAuthor(string username, int page, int pageSize);
 	Taxon GetTaxonById(int taxonId);
-	Comment AddCommentToObservation(int observationId, string authorId, CommentInput input);
+	Comment AddCommentToObservation(int observationId, string authorId, string content, int? parentCommentId = null);
 
 	Task<int> ReassignPostsByUserId(string userId);
 

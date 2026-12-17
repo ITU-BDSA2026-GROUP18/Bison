@@ -12,14 +12,14 @@
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.11" />
-		<PackageReference
-			Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore"
-			Version="8.0.11"
-		/>
 		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.11" />
 		<PackageReference Include="AspNet.Security.OAuth.GitHub" Version="8.*" />
 		<PackageReference Include="Microsoft.Z3" Version="4.12.2" />
-		<Compile Include="..\..\dafny\ObservationTaxonFilter.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Bison.Domain\Bison.Domain.csproj" />
+	  <ProjectReference Include="..\Bison.Repository\Bison.Repository.csproj" />
+	  <ProjectReference Include="..\Bison.Service\Bison.Service.csproj" />
 	</ItemGroup>
 </Project>

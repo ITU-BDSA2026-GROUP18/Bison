@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Bison.Razor.Migrations
+namespace Bison.Repository.Migrations
 {
     [DbContext(typeof(BisonDbContext))]
     [Migration("20261112233717_AddCommentReplies")]

@@ -1,4 +1,6 @@
-using Bison.Razor.DBObjects;
+namespace Bison.Domain;
+
+using Bison.Domain.DBObjects;
 
 public interface IUserRepository
 {

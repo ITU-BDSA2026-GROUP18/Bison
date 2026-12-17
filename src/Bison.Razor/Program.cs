@@ -1,5 +1,7 @@
-using Bison.Razor.DBObjects;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using Bison.Service;
+using Bison.Domain.DBObjects;
+using Bison.Repository;
+using Bison.Domain;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,7 +23,7 @@ Console.WriteLine($"Using database: {Path.GetFullPath(dbPath)}");
 string connectionString = $"Data Source={dbPath}";
 
 // Add services to the container.
-builder.Services.AddDbContext<BisonDbContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddDbContext<BisonDbContext>(options => options.UseSqlite(connectionString, b => b.MigrationsAssembly("Bison.Repository")));
 builder
 	.Services.AddDefaultIdentity<User>(options =>
 	{

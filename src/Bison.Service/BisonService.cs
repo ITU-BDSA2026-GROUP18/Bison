@@ -1,6 +1,8 @@
+namespace Bison.Service;
+
 using System.Globalization;
-using Bison.Razor.DBObjects;
-using Bison.Razor.ViewModels;
+using Bison.Domain.DBObjects;
+using Bison.Domain;
 using Microsoft.VisualBasic;
 
 public record ObservationViewModel(
@@ -78,8 +80,8 @@ public interface IObservationService
 	public LikeResult ToggleLike(int observationId, string userId);
 	public Task RemoveLikesFromUserId(string userId);
 
-	public int AddCommentToObservation(int observationId, string authorId, CommentInput input);
-	Task<int> AddObservationAsync(string authorId, ObservationInput input);
+	public int AddCommentToObservation(int observationId, string authorId, string content, int? parentCommentId = null);
+	Task<int> AddObservationAsync(string authorId, string text, int taxonId, Stream? image);
 
 	public Task<int> ReassignPostsFromUserId(string userId);
 }
@@ -236,9 +238,9 @@ public class ObservationService : IObservationService
 		return _repository.RemoveLikesByUserId(userId);
 	}
 
-	public int AddCommentToObservation(int observationId, string authorId, CommentInput input)
+	public int AddCommentToObservation(int observationId, string authorId, string content, int? parentCommentId = null)
 	{
-		Comment comment = _repository.AddCommentToObservation(observationId, authorId, input);
+		Comment comment = _repository.AddCommentToObservation(observationId, authorId, content, parentCommentId);
 		return comment.PostId;
 	}
 
@@ -264,7 +266,7 @@ public class ObservationService : IObservationService
 		return new ObservationViewModel(
 			o.Author.Name,
 			o.Text,
-			o.AuthorId == DeletedUserid.deletedUserId
+			o.AuthorId == Bison.Domain.Constants.DeletedUserID
 				? ""
 				: o.PubDate.ToString("MM/dd/yy H:mm:ss", CultureInfo.InvariantCulture),
 			o.PostId,
@@ -280,7 +282,7 @@ public class ObservationService : IObservationService
 			c.PostId,
 			c.Author.Name,
 			c.Text,
-			c.AuthorId == DeletedUserid.deletedUserId
+			c.AuthorId == Bison.Domain.Constants.DeletedUserID
 				? ""
 				: c.PubDate.ToString("MM/dd/yy H:mm:ss", CultureInfo.InvariantCulture),
 			c.ObservationId,
@@ -296,21 +298,21 @@ public class ObservationService : IObservationService
 			p.Text,
 			p.Taxon.DwcTaxonId,
 			p.Taxon.VernacularName,
-			p.AuthorId == DeletedUserid.deletedUserId
+			p.AuthorId == Bison.Domain.Constants.DeletedUserID
 				? ""
 				: p.PubDate.ToString("MM/dd/yy H:mm:ss", CultureInfo.InvariantCulture),
 			p.ObservationId
 		);
 	}
 
-	public async Task<int> AddObservationAsync(string authorId, ObservationInput input)
+	public async Task<int> AddObservationAsync(string authorId, string text, int taxonId, Stream? image)
 	{
 		byte[]? bytes = null;
 		string? type = null;
 
-		if (input.Image is { Length: > 0 } file)
+		if (image is { Length: > 0 } file)
 		{
-			if (file.Length > PostRepository.MaxImageBytes)
+			if (file.Length > Bison.Domain.Constants.MaxImageBytes)
 				throw new ArgumentException("Image is too large (max 5 MB).");
 
 			using var ms = new MemoryStream();
@@ -323,8 +325,8 @@ public class ObservationService : IObservationService
 
 		var obs = _repository.AddObservation(
 			authorId,
-			input.Text,
-			input.TaxonId!.Value,
+			text,
+			taxonId,
 			bytes,
 			type
 		);

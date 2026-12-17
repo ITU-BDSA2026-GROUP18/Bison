@@ -1,4 +1,6 @@
-using Bison.Razor.DBObjects;
+using Bison.Domain.DBObjects;
+using Bison.Domain;
+using Bison.Service;
 
 public class ObservationFilterTests
 {
@@ -155,7 +157,8 @@ public class ObservationFilterTests
 		public Comment AddCommentToObservation(
 			int observationId,
 			string authorId,
-			Bison.Razor.ViewModels.CommentInput input
+			string content, 
+			int? parentCommentId = null
 		) => throw new NotSupportedException();
 
 		public Observation AddObservation(

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bison.Domain/Bison.Domain.csproj" />
+    <Project Path="src/Bison.Razor/Bison.Razor.csproj" />
+    <Project Path="src/Bison.Repository/Bison.Repository.csproj" />
+    <Project Path="src/Bison.Service/Bison.Service.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/API.Tests/API.Tests.csproj" />
+    <Project Path="tests/ObservationFilter.Tests/ObservationFilter.Tests.csproj" />
+    <Project Path="tests/Repository.Tests/Repository.Tests.csproj" />
+  </Folder>
+</Solution>

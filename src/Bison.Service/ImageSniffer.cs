@@ -1,3 +1,5 @@
+namespace Bison.Service;
+
 public static class ImageSniffer
 {
 	/// Returns the content type detected from the file's magic bytes, or null if unsupported.

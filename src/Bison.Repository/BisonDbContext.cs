@@ -1,5 +1,6 @@
-using Bison.Razor.DBObjects;
-using Microsoft.AspNetCore.Identity;
+namespace Bison.Repository;
+
+using Bison.Domain.DBObjects;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 

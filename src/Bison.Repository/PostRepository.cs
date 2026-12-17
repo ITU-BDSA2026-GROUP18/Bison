@@ -1,12 +1,12 @@
-using Bison.Razor.DBObjects;
-using Bison.Razor.ViewModels;
+namespace Bison.Repository;
+
+using Bison.Domain;
+using Bison.Domain.DBObjects;
 using Microsoft.EntityFrameworkCore;
 
 public class PostRepository : IPostRepository
 {
 	private readonly BisonDbContext _context;
-
-	public const int MaxImageBytes = 5 * 1024 * 1024;
 
 	private static readonly HashSet<string> AllowedImageTypes = ["image/png", "image/jpeg"];
 
@@ -248,14 +248,14 @@ public class PostRepository : IPostRepository
 		return taxon.FirstOrDefault();
 	}
 
-	public Comment AddCommentToObservation(int observationId, string authorId, CommentInput input)
+	public Comment AddCommentToObservation(int observationId, string authorId, string content, int? parentCommentId = null)
 	{
 		var observation =
 			GetObservationById(observationId)
 			?? throw new ArgumentException($"Observation with ID {observationId} not found.");
 
 		if (
-			input.ParentCommentId is int parentId
+			parentCommentId is int parentId
 			&& !_context.Comments.Any(c => c.PostId == parentId && c.ObservationId == observationId)
 		)
 		{
@@ -267,9 +267,9 @@ public class PostRepository : IPostRepository
 		var comment = new Comment
 		{
 			ObservationId = observation.PostId,
-			ParentCommentId = input.ParentCommentId,
+			ParentCommentId = parentCommentId,
 			AuthorId = authorId,
-			Text = input.Content,
+			Text = content,
 			PubDate = DateTime.UtcNow,
 		};
 
@@ -283,7 +283,7 @@ public class PostRepository : IPostRepository
 		return _context
 			.Posts.Where(post => post.AuthorId == userId)
 			.ExecuteUpdateAsync(update =>
-				update.SetProperty(post => post.AuthorId, DeletedUserid.deletedUserId)
+				update.SetProperty(post => post.AuthorId, Constants.DeletedUserID)
 			);
 	}
 
@@ -311,7 +311,7 @@ public class PostRepository : IPostRepository
 		{
 			if (image.Length == 0)
 				throw new ArgumentException("Image must not be empty.", nameof(image));
-			if (image.Length > MaxImageBytes)
+			if (image.Length > Constants.MaxImageBytes)
 				throw new ArgumentException("Image is too large.", nameof(image));
 			if (imageContentType is null || !AllowedImageTypes.Contains(imageContentType))
 				throw new ArgumentException("Unsupported image type.", nameof(imageContentType));

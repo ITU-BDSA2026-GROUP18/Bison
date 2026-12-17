@@ -1,4 +1,4 @@
-namespace Bison.Razor.DBObjects;
+namespace Bison.Domain.DBObjects;
 
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;

@@ -1,3 +1,7 @@
+namespace Bison.Service;
+
+using Bison.Domain;
+
 public record ProfileViewModel(string Name, bool IsOwnProfile, bool IsDeletedUser, bool IsFollowing)
 {
 	// Signed-out viewers still see the button; tapping it sends them to the login page.
@@ -34,7 +38,7 @@ public class UserService : IUserService
 		return new ProfileViewModel(
 			user.Name,
 			isOwn,
-			user.Id == DeletedUserid.deletedUserId,
+			user.Id == Constants.DeletedUserID,
 			isFollowing
 		);
 	}

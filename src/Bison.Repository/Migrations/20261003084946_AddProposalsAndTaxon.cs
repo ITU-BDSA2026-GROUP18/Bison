@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Bison.Razor.Migrations
+namespace Bison.Repository.Migrations
 {
 	/// <inheritdoc />
 	public partial class AddProposalsAndTaxon : Migration

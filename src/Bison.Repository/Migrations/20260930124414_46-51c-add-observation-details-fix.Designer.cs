@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Bison.Razor.Migrations
+namespace Bison.Repository.Migrations
 {
     [DbContext(typeof(BisonDbContext))]
     [Migration("20260930124414_46-51c-add-observation-details-fix")]

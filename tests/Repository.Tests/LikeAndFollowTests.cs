@@ -1,4 +1,6 @@
-using Bison.Razor.DBObjects;
+using Bison.Domain.DBObjects;
+using Bison.Repository;
+using Bison.Service;
 
 namespace Repository.Tests;
 

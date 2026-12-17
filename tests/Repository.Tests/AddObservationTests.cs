@@ -1,5 +1,7 @@
-using Bison.Razor.DBObjects;
-using Bison.Razor.ViewModels;
+using Bison.Domain;
+using Bison.Domain.DBObjects;
+using Bison.Service;
+using Bison.Repository;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -148,7 +150,7 @@ public class AddObservationTests : IDisposable
 				"u1",
 				"x",
 				1,
-				new byte[PostRepository.MaxImageBytes + 1],
+				new byte[Constants.MaxImageBytes + 1],
 				"image/png"
 			)
 		);
@@ -176,7 +178,9 @@ public class ObservationServiceAddTests : IDisposable
 	{
 		var id = await Service.AddObservationAsync(
 			"u1",
-			new ObservationInput { Text = "hi", TaxonId = 1 }
+			"hi",
+			1,
+			null
 		);
 
 		Assert.Contains(Service.GetObservationsFromAuthor("alice", 1), o => o.Id == id);
@@ -189,12 +193,9 @@ public class ObservationServiceAddTests : IDisposable
 		byte[] png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 9];
 		var id = await Service.AddObservationAsync(
 			"u1",
-			new ObservationInput
-			{
-				Text = "hi",
-				TaxonId = 1,
-				Image = File(png),
-			}
+			"hi",
+			1,
+			File(png).OpenReadStream()
 		);
 
 		var stored = _f.Repo.GetObservationById(id)!;
@@ -208,12 +209,9 @@ public class ObservationServiceAddTests : IDisposable
 		byte[] jpg = [0xFF, 0xD8, 0xFF, 0xE0, 1];
 		var id = await Service.AddObservationAsync(
 			"u1",
-			new ObservationInput
-			{
-				Text = "hi",
-				TaxonId = 1,
-				Image = File(jpg, "x.png"),
-			}
+			"hi",
+			1,
+			File(jpg, "x.png").OpenReadStream()
 		);
 		Assert.Equal("image/jpeg", _f.Repo.GetObservationById(id)!.ImageContentType);
 	}
@@ -225,12 +223,9 @@ public class ObservationServiceAddTests : IDisposable
 		await Assert.ThrowsAsync<ArgumentException>(() =>
 			Service.AddObservationAsync(
 				"u1",
-				new ObservationInput
-				{
-					Text = "hi",
-					TaxonId = 1,
-					Image = File(html),
-				}
+				"hi",
+				1,
+				File(html).OpenReadStream()
 			)
 		);
 		Assert.Empty(_f.Repo.GetObservations());
@@ -239,17 +234,14 @@ public class ObservationServiceAddTests : IDisposable
 	[Fact]
 	public async Task OversizedFile_IsRejected()
 	{
-		var big = new byte[PostRepository.MaxImageBytes + 1];
+		var big = new byte[Constants.MaxImageBytes + 1];
 		big[0] = 0x89;
 		await Assert.ThrowsAsync<ArgumentException>(() =>
 			Service.AddObservationAsync(
 				"u1",
-				new ObservationInput
-				{
-					Text = "hi",
-					TaxonId = 1,
-					Image = File(big),
-				}
+				"hi",
+				1,
+				File(big).OpenReadStream()
 			)
 		);
 	}

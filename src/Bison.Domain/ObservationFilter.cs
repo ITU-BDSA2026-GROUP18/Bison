@@ -1,7 +1,7 @@
-using System.Collections.Generic;
-using System.Linq;
+namespace Bison.Domain;
+
 using _module;
-using Bison.Razor.DBObjects;
+using Bison.Domain.DBObjects;
 
 public static class ObservationFilter
 {

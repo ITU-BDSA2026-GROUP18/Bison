@@ -1,7 +1,7 @@
 namespace Bison.Razor.Pages;
 
 using System.Security.Claims;
-using Bison.Razor.DBObjects;
+using Bison.Service;
 using Bison.Razor.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -88,7 +88,7 @@ public class ObservationModel : PageModel
 		if (!ModelState.IsValid)
 			return await OnGetAsync(id);
 
-		var AddedCommentId = _service.AddCommentToObservation(int.Parse(id), userId, input);
+		var AddedCommentId = _service.AddCommentToObservation(int.Parse(id), userId, input.Content, input.ParentCommentId);
 
 		// Redirect back and jump to the new comment
 		return RedirectToPage(null, null, new { id }, $"comment-{AddedCommentId}");

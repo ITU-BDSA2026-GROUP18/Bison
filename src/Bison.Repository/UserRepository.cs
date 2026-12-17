@@ -1,4 +1,7 @@
-using Bison.Razor.DBObjects;
+namespace Bison.Repository;
+
+using Bison.Domain;
+using Bison.Domain.DBObjects;
 
 public class UserRepository : IUserRepository
 {
@@ -27,7 +30,7 @@ public class UserRepository : IUserRepository
 		if (followerId == followeeId)
 			throw new ArgumentException("You cannot follow yourself.", nameof(followeeId));
 
-		if (followeeId == DeletedUserid.deletedUserId)
+		if (followeeId == Constants.DeletedUserID)
 			throw new ArgumentException("You cannot follow a deleted user.", nameof(followeeId));
 
 		if (!_context.Users.Any(u => u.Id == followerId))

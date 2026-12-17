@@ -20,14 +20,11 @@
 		<Using Include="Xunit" />
 	</ItemGroup>
 	<ItemGroup>
-		<None
-			Include="..\data\apitestdata.db"
-			Link="data\apitestdata.db"
-			CopyToOutputDirectory="PreserveNewest"
-		/>
+		<None Include="..\data\apitestdata.db" Link="data\apitestdata.db" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\src\Bison.Razor\Bison.Razor.csproj" />
+		<ProjectReference Include="..\..\src\Bison.Repository\Bison.Repository.csproj" />
 	</ItemGroup>
 </Project>
