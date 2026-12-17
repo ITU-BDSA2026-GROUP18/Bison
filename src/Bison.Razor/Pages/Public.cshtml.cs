@@ -50,7 +50,12 @@ public class PublicModel : PageModel
 
 			try
 			{
-				await _service.AddObservationAsync(userId, input.Text, input.TaxonId!.Value, stream);
+				await _service.AddObservationAsync(
+					userId,
+					input.Text,
+					input.TaxonId!.Value,
+					stream
+				);
 				return RedirectToPage();
 			}
 			catch (ArgumentException e)

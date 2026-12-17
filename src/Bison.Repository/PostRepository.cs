@@ -248,7 +248,12 @@ public class PostRepository : IPostRepository
 		return taxon.FirstOrDefault();
 	}
 
-	public Comment AddCommentToObservation(int observationId, string authorId, string content, int? parentCommentId = null)
+	public Comment AddCommentToObservation(
+		int observationId,
+		string authorId,
+		string content,
+		int? parentCommentId = null
+	)
 	{
 		var observation =
 			GetObservationById(observationId)

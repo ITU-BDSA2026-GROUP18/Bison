@@ -18,8 +18,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Bison.Domain\Bison.Domain.csproj" />
-	  <ProjectReference Include="..\Bison.Repository\Bison.Repository.csproj" />
-	  <ProjectReference Include="..\Bison.Service\Bison.Service.csproj" />
+		<ProjectReference Include="..\Bison.Domain\Bison.Domain.csproj" />
+		<ProjectReference Include="..\Bison.Repository\Bison.Repository.csproj" />
+		<ProjectReference Include="..\Bison.Service\Bison.Service.csproj" />
 	</ItemGroup>
 </Project>

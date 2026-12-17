@@ -1,8 +1,8 @@
 namespace Bison.Service;
 
 using System.Globalization;
-using Bison.Domain.DBObjects;
 using Bison.Domain;
+using Bison.Domain.DBObjects;
 using Microsoft.VisualBasic;
 
 public record ObservationViewModel(
@@ -80,7 +80,12 @@ public interface IObservationService
 	public LikeResult ToggleLike(int observationId, string userId);
 	public Task RemoveLikesFromUserId(string userId);
 
-	public int AddCommentToObservation(int observationId, string authorId, string content, int? parentCommentId = null);
+	public int AddCommentToObservation(
+		int observationId,
+		string authorId,
+		string content,
+		int? parentCommentId = null
+	);
 	Task<int> AddObservationAsync(string authorId, string text, int taxonId, Stream? image);
 
 	public Task<int> ReassignPostsFromUserId(string userId);
@@ -238,9 +243,19 @@ public class ObservationService : IObservationService
 		return _repository.RemoveLikesByUserId(userId);
 	}
 
-	public int AddCommentToObservation(int observationId, string authorId, string content, int? parentCommentId = null)
+	public int AddCommentToObservation(
+		int observationId,
+		string authorId,
+		string content,
+		int? parentCommentId = null
+	)
 	{
-		Comment comment = _repository.AddCommentToObservation(observationId, authorId, content, parentCommentId);
+		Comment comment = _repository.AddCommentToObservation(
+			observationId,
+			authorId,
+			content,
+			parentCommentId
+		);
 		return comment.PostId;
 	}
 
@@ -305,7 +320,12 @@ public class ObservationService : IObservationService
 		);
 	}
 
-	public async Task<int> AddObservationAsync(string authorId, string text, int taxonId, Stream? image)
+	public async Task<int> AddObservationAsync(
+		string authorId,
+		string text,
+		int taxonId,
+		Stream? image
+	)
 	{
 		byte[]? bytes = null;
 		string? type = null;
@@ -323,13 +343,7 @@ public class ObservationService : IObservationService
 				?? throw new ArgumentException("Unsupported image type.");
 		}
 
-		var obs = _repository.AddObservation(
-			authorId,
-			text,
-			taxonId,
-			bytes,
-			type
-		);
+		var obs = _repository.AddObservation(authorId, text, taxonId, bytes, type);
 		return obs.PostId;
 	}
 }

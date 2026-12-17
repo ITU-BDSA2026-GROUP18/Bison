@@ -1,7 +1,7 @@
 using Bison.Domain;
 using Bison.Domain.DBObjects;
-using Bison.Service;
 using Bison.Repository;
+using Bison.Service;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -146,13 +146,7 @@ public class AddObservationTests : IDisposable
 	[Fact]
 	public void OversizedImage_Throws() =>
 		Assert.Throws<ArgumentException>(() =>
-			_f.Repo.AddObservation(
-				"u1",
-				"x",
-				1,
-				new byte[Constants.MaxImageBytes + 1],
-				"image/png"
-			)
+			_f.Repo.AddObservation("u1", "x", 1, new byte[Constants.MaxImageBytes + 1], "image/png")
 		);
 
 	[Theory]
@@ -176,12 +170,7 @@ public class ObservationServiceAddTests : IDisposable
 	[Fact]
 	public async Task TextOnly_ReturnsIdAndAppearsInTimelines()
 	{
-		var id = await Service.AddObservationAsync(
-			"u1",
-			"hi",
-			1,
-			null
-		);
+		var id = await Service.AddObservationAsync("u1", "hi", 1, null);
 
 		Assert.Contains(Service.GetObservationsFromAuthor("alice", 1), o => o.Id == id);
 		Assert.Contains(Service.GetObservations(1), o => o.Id == id);
@@ -191,12 +180,7 @@ public class ObservationServiceAddTests : IDisposable
 	public async Task ValidPng_IsStoredWithDetectedType()
 	{
 		byte[] png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 9];
-		var id = await Service.AddObservationAsync(
-			"u1",
-			"hi",
-			1,
-			File(png).OpenReadStream()
-		);
+		var id = await Service.AddObservationAsync("u1", "hi", 1, File(png).OpenReadStream());
 
 		var stored = _f.Repo.GetObservationById(id)!;
 		Assert.Equal("image/png", stored.ImageContentType);
@@ -221,12 +205,7 @@ public class ObservationServiceAddTests : IDisposable
 	{
 		var html = System.Text.Encoding.UTF8.GetBytes("<html><script>alert(1)</script></html>");
 		await Assert.ThrowsAsync<ArgumentException>(() =>
-			Service.AddObservationAsync(
-				"u1",
-				"hi",
-				1,
-				File(html).OpenReadStream()
-			)
+			Service.AddObservationAsync("u1", "hi", 1, File(html).OpenReadStream())
 		);
 		Assert.Empty(_f.Repo.GetObservations());
 	}
@@ -237,12 +216,7 @@ public class ObservationServiceAddTests : IDisposable
 		var big = new byte[Constants.MaxImageBytes + 1];
 		big[0] = 0x89;
 		await Assert.ThrowsAsync<ArgumentException>(() =>
-			Service.AddObservationAsync(
-				"u1",
-				"hi",
-				1,
-				File(big).OpenReadStream()
-			)
+			Service.AddObservationAsync("u1", "hi", 1, File(big).OpenReadStream())
 		);
 	}
 }

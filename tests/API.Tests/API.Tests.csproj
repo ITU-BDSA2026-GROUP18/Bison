@@ -20,7 +20,11 @@
 		<Using Include="Xunit" />
 	</ItemGroup>
 	<ItemGroup>
-		<None Include="..\data\apitestdata.db" Link="data\apitestdata.db" CopyToOutputDirectory="PreserveNewest" />
+		<None
+			Include="..\data\apitestdata.db"
+			Link="data\apitestdata.db"
+			CopyToOutputDirectory="PreserveNewest"
+		/>
 	</ItemGroup>
 
 	<ItemGroup>

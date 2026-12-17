@@ -30,7 +30,12 @@ public interface IPostRepository
 
 	List<Proposal> GetProposalsByAuthor(string username, int page, int pageSize);
 	Taxon GetTaxonById(int taxonId);
-	Comment AddCommentToObservation(int observationId, string authorId, string content, int? parentCommentId = null);
+	Comment AddCommentToObservation(
+		int observationId,
+		string authorId,
+		string content,
+		int? parentCommentId = null
+	);
 
 	Task<int> ReassignPostsByUserId(string userId);
 

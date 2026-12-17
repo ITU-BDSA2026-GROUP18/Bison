@@ -1,7 +1,7 @@
 ﻿using System.Security.Claims;
 using Bison.Domain;
-using Bison.Service;
 using Bison.Razor.ViewModels;
+using Bison.Service;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -52,7 +52,12 @@ public class UserTimelineModel : PageModel
 
 			try
 			{
-				await _service.AddObservationAsync(userId, input.Text, input.TaxonId!.Value, stream);
+				await _service.AddObservationAsync(
+					userId,
+					input.Text,
+					input.TaxonId!.Value,
+					stream
+				);
 				return RedirectToPage(new { author });
 			}
 			catch (ArgumentException e)
