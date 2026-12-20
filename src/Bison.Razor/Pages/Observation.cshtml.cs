@@ -98,4 +98,33 @@ public class ObservationModel : PageModel
 		// Redirect back and jump to the new comment
 		return RedirectToPage(null, null, new { id }, $"comment-{AddedCommentId}");
 	}
+
+	public async Task<IActionResult> OnPostProposalAsync(string id, ProposalInput input)
+{
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (userId is null)
+        return Challenge();
+
+    if (!int.TryParse(id, out int observationId))
+        return NotFound();
+
+    if (!ModelState.IsValid)
+        return await OnGetAsync(id);
+
+    try
+    {
+        _service.AddProposalToObservation(
+            observationId,
+            userId,
+            input.Content,
+			input.TaxonId!.Value
+        );
+    }
+    catch (ArgumentException)
+    {
+        return NotFound();
+    }
+
+    return RedirectToPage(null, new { id });
+}
 }
