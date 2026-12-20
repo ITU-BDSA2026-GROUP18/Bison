@@ -37,6 +37,8 @@ public interface IPostRepository
 		int? parentCommentId = null
 	);
 
+	Proposal AddProposalToObservation(int observationId, string authorId, string content, int taxonId);
+
 	Task<int> ReassignPostsByUserId(string userId);
 
 	Observation AddObservation(

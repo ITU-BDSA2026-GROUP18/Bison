@@ -248,6 +248,44 @@ public class PostRepository : IPostRepository
 		return taxon.FirstOrDefault();
 	}
 
+
+	public Proposal AddProposalToObservation(
+		int observationId,
+		string authorId,
+		string content,
+		int taxonId
+		)
+	{
+		if (string.IsNullOrWhiteSpace(authorId))
+			throw new ArgumentException("Author is required.", nameof(authorId));
+
+		if (string.IsNullOrWhiteSpace(content))
+			throw new ArgumentException("Content must not be empty.", nameof(content));
+
+		if (!_context.Users.Any(u => u.Id == authorId))
+			throw new ArgumentException("User not found.", nameof(authorId));
+
+		if (!_context.Observations.Any(o => o.PostId == observationId))
+			throw new ArgumentException("Observation not found.", nameof(observationId));
+
+		if (!_context.Taxons.Any(t => t.TaxonId == taxonId))
+			throw new ArgumentException("Taxon not found.", nameof(taxonId));
+
+		var proposal = new Proposal
+		{
+			ObservationId = observationId,
+			AuthorId = authorId,
+			TaxonId = taxonId,
+			Text = content,
+			PubDate = DateTime.UtcNow,
+		};
+
+		_context.Proposals.Add(proposal);
+		_context.SaveChanges();
+		return proposal;
+	}
+
+
 	public Comment AddCommentToObservation(
 		int observationId,
 		string authorId,

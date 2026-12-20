@@ -1,0 +1,69 @@
+@startuml
+title Bison — Typical User Journey
+start
+
+:Open Bison;
+:Landing page redirects to /obs;
+:View latest public observations;
+:Optionally filter by taxon;
+:Optionally open an observation to read comments and proposals;
+:Optionally open an author's profile;
+
+if (Open Following feed?) then (yes)
+  :Authentication required;
+endif
+
+if (Continue as visitor?) then (yes)
+  :Browse public observations and profiles;
+  stop
+else (create account or log in)
+endif
+
+if (Choose Register?) then (yes)
+  label Register
+  :Enter username, email, password and confirmation;
+  if (Registration succeeds?) then (yes)
+    :Account is created and signed in;
+  else (no)
+    :Show validation or account error;
+    if (Retry registration?) then (yes)
+      goto Register
+    else (choose Log in)
+      goto Login
+    endif
+  endif
+else (Log in)
+  label Login
+  :Enter email and password;
+  if (Credentials valid?) then (yes)
+    :Sign in;
+  else (no)
+    :Show invalid login error;
+    if (Retry login?) then (yes)
+      goto Login
+    else (choose Register)
+      goto Register
+    endif
+  endif
+endif
+
+:Return to requested page, normally /obs;
+:Browse and filter observations;
+:View latest feed or Following feed;
+:Open observation details and read comments and proposals;
+:Like observations and add comments or replies;
+:Follow or unfollow users from their profiles;
+:Create observations with text and an optional image;
+:Review own observations, comments and proposals;
+:Use About Me to view account data or delete account;
+:Log out and return to /obs;
+stop
+
+note right
+  Public pages are readable without an account.
+  Posting, liking, commenting/replying, following,
+  and the Following feed require authentication.
+  Comments and proposals tabs on a profile are
+  available only on the signed-in user's own profile.
+end note
+@enduml

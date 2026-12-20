@@ -86,6 +86,13 @@ public interface IObservationService
 		string content,
 		int? parentCommentId = null
 	);
+
+	public int AddProposalToObservation(
+		int observationId,
+		string authorId,
+		string content,
+		int taxonId
+	);
 	Task<int> AddObservationAsync(string authorId, string text, int taxonId, Stream? image);
 
 	public Task<int> ReassignPostsFromUserId(string userId);
@@ -257,6 +264,22 @@ public class ObservationService : IObservationService
 			parentCommentId
 		);
 		return comment.PostId;
+	}
+
+	public int AddProposalToObservation(
+		int observationId,
+		string authorId,
+		string content,
+		int taxonId
+	)
+	{
+		Proposal proposal = _repository.AddProposalToObservation(
+			observationId,
+			authorId,
+			content,
+			taxonId
+		);
+		return proposal.PostId;
 	}
 
 	public Task<int> ReassignPostsFromUserId(string userId)
