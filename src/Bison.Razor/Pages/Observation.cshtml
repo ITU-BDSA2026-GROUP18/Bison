@@ -37,6 +37,7 @@
         <hr />
 
         <h3>Proposals <small>(@Model.Proposals.Count)</small></h3>
+        <partial name="_ProposalForm" model="new ProposalInput()" />
         @if (Model.Proposals.Any())
         {
             <ul id="proposalslist" class="observations">

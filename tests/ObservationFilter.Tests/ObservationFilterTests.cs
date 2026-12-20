@@ -113,6 +113,13 @@ public class ObservationFilterTests
 			return observations;
 		}
 
+		public Proposal AddProposalToObservation(
+			int observationId,
+			string authorId,
+			string content,
+			int taxonId
+		) => throw new NotSupportedException();
+
 		public List<Observation> GetObservationsByAuthor(string username, int page, int pageSize) =>
 			throw new NotSupportedException();
 

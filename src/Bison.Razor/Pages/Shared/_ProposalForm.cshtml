@@ -1,0 +1,12 @@
+@model ProposalInput
+
+<form method="post" asp-page-handler="Proposal" class="comment-form" id="proposal-form">
+    <input type="number" asp-for="TaxonId" placeholder="Taxon id" />
+    <span asp-validation-for="TaxonId"></span>
+
+    <textarea asp-for="Content" rows="3"
+        placeholder="Explain your proposed identification…"></textarea>
+    <span asp-validation-for="Content"></span>
+
+    <button type="submit">Propose</button>
+</form>
