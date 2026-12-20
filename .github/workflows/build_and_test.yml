@@ -33,7 +33,7 @@ jobs:
       - name: Install Playwright browsers
         run: pwsh tests/Bison.Playwright.Tests/bin/Debug/net8.0/playwright.ps1 install --with-deps chromium
       - name: Test
-        run: dotnet test tests/ObservationFilter.Tests/ && dotnet test tests/Repository.Tests/ && dotnet test tests/Bison.Playwright.Tests/ --no-build
+        run: dotnet test tests/ObservationFilter.Tests/ && dotnet test tests/Repository.Tests/ && dotnet test tests/API.Tests/ && dotnet test tests/Bison.Playwright.Tests/ --no-build
       - name: Publish
         run: ./ArtifactBuilder.sh
       - name: Upload win-x64
