@@ -1,6 +1,5 @@
 @model ObservationInput
 
-<div class="observationbox">
 <div id="observation-form" class="observationbox">
     <h3>What did you see, @User.Identity?.Name?</h3>
     <form method="post" asp-page-handler="Observation" enctype="multipart/form-data">
@@ -8,6 +7,7 @@
         <input style="float: left" type="text" asp-for="Text" placeholder="Describe your observation" />
         <input type="number" asp-for="TaxonId" placeholder="Taxon id" style="width: 90px" />
         <input type="file" asp-for="Image" accept="image/png,image/jpeg,image/gif,image/webp" />
+        <label asp-for="Image">Photo (optional)</label>
         <input type="submit" value="Share" />
         <span asp-validation-for="Text"></span>
         <span asp-validation-for="TaxonId"></span>
