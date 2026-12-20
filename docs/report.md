@@ -1,3 +1,14 @@
+---
+title: _Bison_ Project Report
+subtitle: ITU BDSA 2026 Group 18
+author:
+- "Noel Gamsbøl github:zMyLlama"
+- "Alexander H. Tuff github:ffuT"
+- "Ken Y. Thomsen github:Kajsven"
+- "Noah Viggo N. Lentz github:Lentz1705"
+- "Badr Mansouri github:badm2003"
+numbersections: true
+---
 # _Bison_ Project Report
 
 ### ITU BDSA 2026 GROUP 18
