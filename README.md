@@ -44,7 +44,7 @@ Bison.Razor  ──►  Bison.Service  ──►  Bison.Domain
 | `dafny/` | Formally verified observation-by-taxon filter (`.dfy`) and its translated C# |
 | `data/taxon.csv` | Taxon source data |
 | `src/Database/` | Legacy SQL schema/dumps and `initDB.sh` |
-| `tests/API.Tests` | Integration tests using `WebApplicationFactory` against `tests/data/apitestdata.db` |
+| `tests/API.Tests` | Integration tests using `WebApplicationFactory` against a temp DB, migrated and seeded by `DbInitializer` |
 | `tests/ObservationFilter.Tests` | Unit tests for the taxon filter |
 | `tests/Repository.Tests` | Tests for the repositories and `ObservationService` |
 | `tests/Bison.Playwright.Tests` | Playwright browser tests: `EndToEnd/` and `UI/`, server started by `BisonServerFixture` |
