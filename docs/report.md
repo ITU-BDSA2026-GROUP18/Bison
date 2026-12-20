@@ -143,7 +143,7 @@ Once the project description for a given week is released, we get together and c
 ##### Prerequisites
 
 - Make sure you have git installed. If not, you can install git [here](https://git-scm.com/install/).
-- Make sure you have at least .NET 10.0. If not, you can install the SDK [here](https://dotnet.microsoft.com/en-us/download/dotnet).
+- Make sure you have the .NET 8 SDK installed (or a newer SDK plus the ASP.NET Core 8.0 runtime). If not, you can install it [here](https://dotnet.microsoft.com/en-us/download/dotnet).
 
 ##### Running the application
 
