@@ -1,6 +1,6 @@
 @model CommentInput
 
-<form method="post" asp-page-handler="Comment" class="comment-form">
+<form method="post" asp-page-handler="Comment" class="comment-form" id="comment-form">
     <input type="hidden" asp-for="ParentCommentId" />
     <textarea asp-for="Content" rows="3"
         placeholder="@(Model.ParentCommentId is null ? "Write a comment…" : "Write a reply…")"></textarea>

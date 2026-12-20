@@ -10,7 +10,7 @@
 <p>Name: @User.Identity?.Name</p>
 <p>Email: @Model.Email</p>
 
-<nav class="timeline-tabs">
+<nav class="timeline-tabs" Aria-label="Timeline">
    <a href="/obs/@Uri.EscapeDataString(User.Identity?.Name ?? "")?view=observations">My observations</a>
     <a href="/obs/@Uri.EscapeDataString(User.Identity?.Name ?? "")?view=comments">My comments</a>
     <a href="/obs/@Uri.EscapeDataString(User.Identity?.Name ?? "")?view=proposals">My proposals</a>

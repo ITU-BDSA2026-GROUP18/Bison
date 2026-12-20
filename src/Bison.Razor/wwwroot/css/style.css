@@ -47,7 +47,7 @@ div.page {
   margin: 30px auto;
 }
 
-div.page > h1 {
+div.page > header h1 {
   background: #cc6e6e;
   margin: 0;
   padding: 10px 14px;
@@ -58,30 +58,30 @@ div.page > h1 {
   font-size: 80px;
 }
 
-div.page h1 img {
+div.page header img {
   height: 1em;
 }
 
-div.page div.navigation {
+div.page nav.navigation {
   background: #dee9e8;
   padding: 4px 10px;
   border-top: 1px solid #ccc;
   border-bottom: 1px solid #eee;
-  color: #888;
+  color: #666;
   font-size: 12px;
   letter-spacing: 0.5px;
 }
 
-div.page div.navigation a {
+div.page nav.navigation a {
   color: #444;
   font-weight: bold;
 }
 
-div.page div.navigation form {
+div.page nav.navigation form {
   display: contents;
 }
 
-div.page div.navigation form button {
+div.page nav.navigation form button {
   padding: unset;
   background: unset;
   color: #444;
@@ -100,13 +100,13 @@ div.page h2 {
   text-shadow: 0 1px 2px #ccc;
 }
 
-div.page div.body {
+div.page main.body {
   padding: 10px;
 }
 
-div.page div.footer {
+div.page footer.footer {
   background: #eee;
-  color: #888;
+  color: #666;
   padding: 5px 10px;
   font-size: 12px;
 }
@@ -155,7 +155,7 @@ div.page ul.observations li img.observation-image {
 
 div.page ul.observations li small {
   font-size: 0.9em;
-  color: #888;
+  color: #666;
 }
 
 div.page div.observationbox {
@@ -257,7 +257,7 @@ form * {
 }
 
 button {
-  background-color: #cc6e6e;
+  background-color: #b04f4f;
   border: none;
   color: white;
   padding: 8px 16px;
@@ -275,7 +275,7 @@ ul.nav {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #cc6e6e;
+  background-color: #b04f4f;
 }
 
 ul.nav li {
@@ -372,7 +372,7 @@ nav.feed-tabs a:hover {
 }
 
 nav.feed-tabs a.active {
-  background: #cc6e6e;
+  background: #b04f4f;
   color: white;
 }
 
@@ -389,4 +389,18 @@ button.follow-button.following {
 
 button.follow-button.following:hover {
   background: #fae4e4;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
 }

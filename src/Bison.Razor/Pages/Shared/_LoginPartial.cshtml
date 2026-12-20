@@ -1,7 +1,7 @@
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<User> SignInManager
 
-<div class="navigation">
+<nav class="navigation" aria-label="Main">
     <a href="/obs">Public Observations</a>
     @if (SignInManager.IsSignedIn(User))
     {
@@ -18,4 +18,4 @@
         <a href="/Identity/Account/Register?returnUrl=%2Fobs">Register</a>
         <a href="/Identity/Account/Login?returnUrl=%2Fobs">Log in</a>
     }
-</div>
+</nav>

@@ -47,6 +47,7 @@ Bison.Razor  ──►  Bison.Service  ──►  Bison.Domain
 | `tests/API.Tests` | Integration tests using `WebApplicationFactory` against `tests/data/apitestdata.db` |
 | `tests/ObservationFilter.Tests` | Unit tests for the taxon filter |
 | `tests/Repository.Tests` | Tests for the repositories and `ObservationService` |
+| `tests/Bison.Playwright.Tests` | Playwright browser tests: `EndToEnd/` and `UI/`, server started by `BisonServerFixture` |
 
 ### Data model
 
@@ -106,6 +107,45 @@ dotnet test Bison.slnx                 # all tests
 dotnet test tests/API.Tests/
 dotnet test tests/ObservationFilter.Tests/
 dotnet test tests/Repository.Tests/
+dotnet test tests/Bison.Playwright.Tests/
+```
+
+### Playwright tests (E2E and UI)
+
+`BisonServerFixture` starts `Bison.Razor` with `dotnet run` on `http://localhost:5299` (Development environment, database `src/Database/e2e-test.db`, recreated and seeded on every run) and kills it when the tests finish. Every test class that uses it needs `[Collection("BisonServer")]`. The seeded users have no passwords, so tests register their own users with unique usernames and emails.
+
+One-time setup: build the project, then install the browser (from the repo root):
+
+```bash
+dotnet build tests/Bison.Playwright.Tests
+pwsh tests/Bison.Playwright.Tests/bin/Debug/net8.0/playwright.ps1 install chromium
+```
+
+Without PowerShell 7 (`pwsh`), use Windows PowerShell: `powershell -ExecutionPolicy Bypass -File tests\Bison.Playwright.Tests\bin\Debug\net8.0\playwright.ps1 install chromium`.
+
+Running the tests (options for `dotnet test` go before `--`, Playwright options go after it):
+
+```bash
+# Headless (default, as in CI)
+dotnet test tests/Bison.Playwright.Tests/
+
+# With a visible browser, pausing 500 ms after each action
+dotnet test tests/Bison.Playwright.Tests/ -- Playwright.LaunchOptions.Headless=false Playwright.LaunchOptions.SlowMo=500
+
+# Only some tests: ~ means "contains", = means exact match
+dotnet test tests/Bison.Playwright.Tests/ --filter "FullyQualifiedName~AccountTests"
+dotnet test tests/Bison.Playwright.Tests/ --filter "FullyQualifiedName~EndToEnd"
+
+# Step through a test in the Playwright Inspector (turns off timeouts)
+dotnet test tests/Bison.Playwright.Tests/ --filter "FullyQualifiedName~SigningUpAndInFlow" -e PWDEBUG=1
+```
+
+To stop at one specific line, add `await Page.PauseAsync();` there and run with a visible browser. Remove it before committing, or the test hangs in CI.
+
+To record a test by clicking through the app (with the app running, e.g. `dotnet run --project src/Bison.Razor`):
+
+```bash
+pwsh tests/Bison.Playwright.Tests/bin/Debug/net8.0/playwright.ps1 codegen http://localhost:5273
 ```
 
 ### Dafny filter
