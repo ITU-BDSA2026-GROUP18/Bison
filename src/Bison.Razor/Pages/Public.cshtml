@@ -7,7 +7,7 @@
 
 <div>
     <h2> Public Timeline &mdash; page @Model.PageNr</h2>
-    <nav class="feed-tabs">
+    <nav class="feed-tabs" Aria-label="Feed">
         <a href="/obs" class="@(Model.Feed == "latest" ? "active" : "")">Latest</a>
         <a href="/obs?feed=following" class="@(Model.Feed == "following" ? "active" : "")">Following</a>
     </nav>
