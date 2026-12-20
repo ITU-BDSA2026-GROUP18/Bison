@@ -37,7 +37,11 @@ public class BisonFactory : WebApplicationFactory<Program>
 	}
 
 	public BisonDbContext CreateDbContext() =>
-		new(new DbContextOptionsBuilder<BisonDbContext>().UseSqlite($"Data Source={_dbPath}").Options);
+		new(
+			new DbContextOptionsBuilder<BisonDbContext>()
+				.UseSqlite($"Data Source={_dbPath}")
+				.Options
+		);
 
 	protected override void Dispose(bool disposing)
 	{
