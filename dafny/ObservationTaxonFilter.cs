@@ -9,10 +9,12 @@ using System;
 using System.Numerics;
 using System.Collections;
 [assembly: DafnyAssembly.DafnySourceAttribute(@"// dafny 4.11.0.0
-// Command-line arguments: translate cs ObservationTaxonFilter.dfy --allow-warnings --include-runtime --solver-path C:\Users\noelg\Downloads\z3-4.12.1-x86-win\z3-4.12.1-x86-win\bin\z3.exe
+// Command-line arguments: translate cs dafny\ObservationTaxonFilter.dfy --allow-warnings --include-runtime --solver-path C:\Users\Ken\AppData\Local\Programs\z3-4.12.1-x64-win\bin\z3.exe
 // ObservationTaxonFilter.dfy
 
 function FilterBy(root: Taxon, obs: seq<Observation>): seq<Observation>
+  ensures |FilterBy(root, obs)| <= |obs|
+  ensures forall o: Observation {:trigger o.getTaxon()} {:trigger o in obs} {:trigger o in FilterBy(root, obs)} :: (o in FilterBy(root, obs) ==> o in obs) && (o in FilterBy(root, obs) ==> o.getTaxon().isSubtaxon(root))
   decreases |obs|
 {
   if |obs| == 0 then

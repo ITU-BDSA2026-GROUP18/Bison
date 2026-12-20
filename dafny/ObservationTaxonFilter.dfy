@@ -8,6 +8,8 @@ class {:extern "Bison.Domain.DBObjects.Observation"} Observation {
 
 function FilterBy(root: Taxon, obs: seq<Observation>): seq<Observation>
   decreases |obs|
+  ensures |FilterBy(root, obs)| <= |obs|
+  ensures forall o :: o in FilterBy(root, obs) ==> o in obs && o.getTaxon().isSubtaxon(root)
 {
   if |obs| == 0 then
     []
