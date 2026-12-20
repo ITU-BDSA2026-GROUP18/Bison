@@ -67,7 +67,7 @@ div.page nav.navigation {
   padding: 4px 10px;
   border-top: 1px solid #ccc;
   border-bottom: 1px solid #eee;
-  color: #888;
+  color: #666;
   font-size: 12px;
   letter-spacing: 0.5px;
 }
@@ -106,7 +106,7 @@ div.page main.body {
 
 div.page footer.footer {
   background: #eee;
-  color: #888;
+  color: #666;
   padding: 5px 10px;
   font-size: 12px;
 }
@@ -155,7 +155,7 @@ div.page ul.observations li img.observation-image {
 
 div.page ul.observations li small {
   font-size: 0.9em;
-  color: #888;
+  color: #666;
 }
 
 div.page div.observationbox {
@@ -257,7 +257,7 @@ form * {
 }
 
 button {
-  background-color: #cc6e6e;
+  background-color: #b04f4f;
   border: none;
   color: white;
   padding: 8px 16px;
@@ -275,7 +275,7 @@ ul.nav {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #cc6e6e;
+  background-color: #b04f4f;
 }
 
 ul.nav li {
@@ -372,7 +372,7 @@ nav.feed-tabs a:hover {
 }
 
 nav.feed-tabs a.active {
-  background: #cc6e6e;
+  background: #b04f4f;
   color: white;
 }
 
