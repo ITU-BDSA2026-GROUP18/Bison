@@ -248,13 +248,12 @@ public class PostRepository : IPostRepository
 		return taxon.FirstOrDefault();
 	}
 
-
 	public Proposal AddProposalToObservation(
 		int observationId,
 		string authorId,
 		string content,
 		int taxonId
-		)
+	)
 	{
 		if (string.IsNullOrWhiteSpace(authorId))
 			throw new ArgumentException("Author is required.", nameof(authorId));
@@ -284,7 +283,6 @@ public class PostRepository : IPostRepository
 		_context.SaveChanges();
 		return proposal;
 	}
-
 
 	public Comment AddCommentToObservation(
 		int observationId,

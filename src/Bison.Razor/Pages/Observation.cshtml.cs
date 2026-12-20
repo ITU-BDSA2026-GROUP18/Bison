@@ -100,31 +100,31 @@ public class ObservationModel : PageModel
 	}
 
 	public async Task<IActionResult> OnPostProposalAsync(string id, ProposalInput input)
-{
-    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-    if (userId is null)
-        return Challenge();
+	{
+		var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+		if (userId is null)
+			return Challenge();
 
-    if (!int.TryParse(id, out int observationId))
-        return NotFound();
+		if (!int.TryParse(id, out int observationId))
+			return NotFound();
 
-    if (!ModelState.IsValid)
-        return await OnGetAsync(id);
+		if (!ModelState.IsValid)
+			return await OnGetAsync(id);
 
-    try
-    {
-        _service.AddProposalToObservation(
-            observationId,
-            userId,
-            input.Content,
-			input.TaxonId!.Value
-        );
-    }
-    catch (ArgumentException)
-    {
-        return NotFound();
-    }
+		try
+		{
+			_service.AddProposalToObservation(
+				observationId,
+				userId,
+				input.Content,
+				input.TaxonId!.Value
+			);
+		}
+		catch (ArgumentException)
+		{
+			return NotFound();
+		}
 
-    return RedirectToPage(null, new { id });
-}
+		return RedirectToPage(null, new { id });
+	}
 }
