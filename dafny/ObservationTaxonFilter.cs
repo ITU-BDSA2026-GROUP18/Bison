@@ -15,6 +15,7 @@ using System.Collections;
 function FilterBy(root: Taxon, obs: seq<Observation>): seq<Observation>
   ensures |FilterBy(root, obs)| <= |obs|
   ensures forall o: Observation {:trigger o.getTaxon()} {:trigger o in obs} {:trigger o in FilterBy(root, obs)} :: (o in FilterBy(root, obs) ==> o in obs) && (o in FilterBy(root, obs) ==> o.getTaxon().isSubtaxon(root))
+  ensures forall o: Observation {:trigger o in FilterBy(root, obs)} {:trigger o.getTaxon()} {:trigger o in obs} :: o in obs && o.getTaxon().isSubtaxon(root) ==> o in FilterBy(root, obs)
   decreases |obs|
 {
   if |obs| == 0 then
