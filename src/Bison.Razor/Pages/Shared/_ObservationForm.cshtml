@@ -1,6 +1,7 @@
 @model ObservationInput
 
 <div class="observationbox">
+<div id="observation-form" class="observationbox">
     <h3>What did you see, @User.Identity?.Name?</h3>
     <form method="post" asp-page-handler="Observation" enctype="multipart/form-data">
         <div asp-validation-summary="ModelOnly"></div>
