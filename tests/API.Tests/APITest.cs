@@ -1,3 +1,4 @@
+using System.Text.Encodings.Web;
 using Bison.Repository;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -5,18 +6,12 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
 using Xunit.Abstractions;
 
 public class BisonFactory : WebApplicationFactory<Program>
 {
 	private readonly string _dbPath = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.db");
-
-	public BisonFactory()
-	{
-		//copies the soruce db to not make any lasting changes
-		var source = Path.Combine(AppContext.BaseDirectory, "data", "apitestdata.db");
-		File.Copy(source, _dbPath);
-	}
 
 	protected override void ConfigureWebHost(IWebHostBuilder builder)
 	{
@@ -25,9 +20,28 @@ public class BisonFactory : WebApplicationFactory<Program>
 		{
 			services.RemoveAll<BisonDbContext>();
 			services.RemoveAll<DbContextOptions<BisonDbContext>>();
-			services.AddDbContext<BisonDbContext>(o => o.UseSqlite($"Data Source={_dbPath}"));
+			services.AddDbContext<BisonDbContext>(o =>
+				o.UseSqlite($"Data Source={_dbPath}", b => b.MigrationsAssembly("Bison.Repository"))
+			);
 		});
 	}
+
+	protected override IHost CreateHost(IHostBuilder builder)
+	{
+		var host = base.CreateHost(builder);
+		using var scope = host.Services.CreateScope();
+		var db = scope.ServiceProvider.GetRequiredService<BisonDbContext>();
+		db.Database.Migrate();
+		DbInitializer.SeedDatabase(db);
+		return host;
+	}
+
+	public BisonDbContext CreateDbContext() =>
+		new(
+			new DbContextOptionsBuilder<BisonDbContext>()
+				.UseSqlite($"Data Source={_dbPath}")
+				.Options
+		);
 
 	protected override void Dispose(bool disposing)
 	{
@@ -43,78 +57,78 @@ public class BisonFactory : WebApplicationFactory<Program>
 
 public class APIUnitTest : IClassFixture<BisonFactory>
 {
+	private const int PageSize = 32;
+
+	private readonly BisonFactory _factory;
 	private readonly HttpClient _client;
 	private readonly ITestOutputHelper _output;
 
 	public APIUnitTest(BisonFactory factory, ITestOutputHelper output)
 	{
+		_factory = factory;
 		_client = factory.CreateClient();
 		_output = output;
 	}
+
+	// Razor HTML-encodes output, so compare against the same encoding
+	private static string Html(string s) => HtmlEncoder.Default.Encode(s);
 
 	[Fact]
 	public async Task ObsEndpointGetRequestTest()
 	{
 		var response = await _client.GetAsync("/obs");
 		var body = await response.Content.ReadAsStringAsync();
-		//_output.WriteLine($"Status: {response.StatusCode}");
-		_output.WriteLine(body);
-
-		//response.EnsureSuccessStatusCode();
-		Assert.Contains("Showing 5 observations", body);
-
-		Assert.Contains("Roger Histand", body);
-		Assert.Contains("Grey heron.", body);
-		Assert.Contains("08/01/23 7:12:00", body);
-
-		Assert.Contains("Roger Histand", body);
-		Assert.Contains("Large white heron in a wet meadow.", body);
-		Assert.Contains("08/02/23 6:45:00", body);
-
-		Assert.Contains("Roger Histand", body);
-		Assert.Contains("Heard a booming call from the reed bed at dusk.", body);
-		Assert.Contains("08/03/23 21:10:00", body);
-
-		Assert.Contains("Luanna Muro", body);
-		Assert.Contains("Gannets diving offshore.", body);
-		Assert.Contains("08/02/23 11:05:00", body);
-
-		Assert.Contains("Luanna Muro", body);
-		Assert.Contains("Flock of about 40 cormorants.", body);
-		Assert.Contains("08/01/23 8:30:00", body);
-	}
-
-	[Fact]
-	public async Task AutherEndpointGetRequestTest()
-	{
-		var response = await _client.GetAsync("/obs/Luanna Muro");
-		var body = await response.Content.ReadAsStringAsync();
-
-		_output.WriteLine($"Status: {response.StatusCode}");
 		_output.WriteLine(body);
 
 		response.EnsureSuccessStatusCode();
-		Assert.Contains("Showing 2 observations", body);
 
-		Assert.DoesNotContain("Roger Histand", body);
-		Assert.DoesNotContain("Grey heron.", body);
-		Assert.DoesNotContain("08/01/23 7:12:00", body);
+		using var db = _factory.CreateDbContext();
+		var expected = db
+			.Observations.Include(o => o.Author)
+			.OrderByDescending(o => o.PubDate)
+			.Take(PageSize)
+			.ToList();
+		var oldest = db.Observations.OrderBy(o => o.PubDate).First();
 
-		Assert.DoesNotContain("Roger Histand", body);
-		Assert.DoesNotContain("Large white heron in a wet meadow.", body);
-		Assert.DoesNotContain("08/02/23 6:45:00", body);
+		Assert.Contains($"Showing {expected.Count} observations", body);
+		foreach (var obs in expected)
+		{
+			Assert.Contains(Html(obs.Author.Name), body);
+			Assert.Contains(Html(obs.Text), body);
+		}
+		// Oldest observation is not on page 1
+		Assert.DoesNotContain(Html(oldest.Text), body);
+	}
 
-		Assert.DoesNotContain("Roger Histand", body);
-		Assert.DoesNotContain("Heard a booming call from the reed bed at dusk.", body);
-		Assert.DoesNotContain("08/03/23 21:10:00", body);
+	[Fact]
+	public async Task AuthorEndpointGetRequestTest()
+	{
+		const string author = "Luanna Muro";
 
-		Assert.Contains("Luanna Muro", body);
-		Assert.Contains("Gannets diving offshore.", body);
-		Assert.Contains("08/02/23 11:05:00", body);
+		var response = await _client.GetAsync($"/obs/{author}");
+		var body = await response.Content.ReadAsStringAsync();
+		_output.WriteLine(body);
 
-		Assert.Contains("Luanna Muro", body);
-		Assert.Contains("Flock of about 40 cormorants.", body);
-		Assert.Contains("08/01/23 8:30:00", body);
+		response.EnsureSuccessStatusCode();
+
+		using var db = _factory.CreateDbContext();
+		var expected = db
+			.Observations.Where(o => o.Author.Name == author)
+			.OrderByDescending(o => o.PubDate)
+			.Take(PageSize)
+			.ToList();
+		var othersTexts = db
+			.Observations.Where(o => o.Author.Name != author)
+			.Select(o => o.Text)
+			.ToList()
+			.Except(expected.Select(o => o.Text));
+
+		Assert.NotEmpty(expected);
+		Assert.Contains($"Showing {expected.Count} observations", body);
+		foreach (var obs in expected)
+			Assert.Contains(Html(obs.Text), body);
+		foreach (var text in othersTexts)
+			Assert.DoesNotContain(Html(text), body);
 	}
 
 	//TODO: Add test for /obs/{id} endpoint
