@@ -1,0 +1,1 @@
+Unfourtunately we tried creating some of these figures in Visual Paradigm Community Edition, but even to the best of our ability we had issues with regards readability and getting the software to cooperate. Thus for some of the figures we were only able to supply them without their source code and attempt to match the style of Visual Paradigm CE.
