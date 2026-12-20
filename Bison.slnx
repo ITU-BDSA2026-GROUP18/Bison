@@ -7,6 +7,7 @@
 	</Folder>
 	<Folder Name="/tests/">
 		<Project Path="tests/API.Tests/API.Tests.csproj" />
+		<Project Path="tests/Bison.Playwright.Tests/Bison.Playwright.Tests.csproj" />
 		<Project Path="tests/ObservationFilter.Tests/ObservationFilter.Tests.csproj" />
 		<Project Path="tests/Repository.Tests/Repository.Tests.csproj" />
 	</Folder>
