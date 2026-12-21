@@ -32,7 +32,7 @@ Our project repository is found [here](https://github.com/ITU-BDSA2026-GROUP18/B
   - [1.2 Architecture — In the small](#12-architecture--in-the-small)
   - [1.3 Architecture of deployed application](#13-architecture-of-deployed-application)
   - [1.4 User activities](#14-user-activities)
-  - [1.5 Sequence of functionality/calls trough Bison](#15-sequence-of-functionalitycalls-trough-bison)
+  - [1.5 Sequence of functionality/calls through Bison](#15-sequence-of-functionalitycalls-through-bison)
   - [1.6 Own Feature](#16-own-feature)
 - [2 Process](#2-process)
   - [2.1 Build, test, release, and deployment](#21-build-test-release-and-deployment)
@@ -45,7 +45,7 @@ Our project repository is found [here](https://github.com/ITU-BDSA2026-GROUP18/B
 
 ---
 
-## Design And Architecture Of Bison
+## 1. Design And Architecture Of Bison
 
 #### 1.1 Domain model
 
@@ -56,7 +56,7 @@ In Figure 0, seen above, we have illustrated the domain model of Bison. A few co
 
 1. A user cannot follow themselves.
 2. A user cannot like a specific observation more than once.
-3. `/likes` refers to the numbers of users whom have liked a post.
+3. `/likes` refers to the numbers of users who have liked a post.
 4. When a user is deleted, their observations are pointed towards a "Deleted User", and their likes and follows are removed.
 
 Other than the above mentioned points, the diagram is a full visualization of our datamodel and the relationship between classes. Notice also how a few of our relations, like Observation to Taxon lack any arrows. This is to indicate that we specifically made our data model such that we can traverse in both directions: Observation.Taxon and Taxon.Observation(s).
@@ -85,19 +85,19 @@ Finally, in the outer layer our web pages exists alongside all our tests. For th
 ![Deployment Diagram](images/8bae8614-fa51-4b85-a215-352523e69b4f.png)
 _Figure 2 - Deployment diagram of Bison_
 
-We host our web app on Microsoft Azure, which is a cloud platform, hence it not being labeled as a device. The web app runs ASP\.NET Core 8, which is running Bison.Razor.dll, which communicates with the databse through EF Core and GitHub and a users web browser through HTTPS. The web browser also communicates with GitHub through HTTPS. All links to GitHub OAuth are however optional, since they only happen when a user signs in with GitHub.
+We host our web app on Microsoft Azure, which is a cloud platform, hence it not being labeled as a device. The web app runs ASP\.NET Core 8, which is running Bison.Razor.dll, which communicates with the database through EF Core and GitHub and a users web browser through HTTPS. The web browser also communicates with GitHub through HTTPS. All links to GitHub OAuth are however optional, since they only happen when a user signs in with GitHub.
 
 #### 1.4 User activities
 
 ![User Journey](images/6f5232c7-d2fc-4cff-96fe-42cacef7faed.png)
 _Figure 3 - Diagram of a typical User Journey through Bison_
 
-The first section of the diagram illustrates the features available to an unauthenticated user. As the user peforms multiple tasks available to an unauthenticated user, the user eventually reaches a feature which requires authentication, which is the point where the user can choose to authenticate themselves. If a user gets authenticated, they get access to explore a bunch of new features in Bison. If the user chooses to not authenticate themselves, they can continue to browse through the features supported to unauthenticated users, illustrated in the first part of the diagram.
+The first section of the diagram illustrates the features available to an unauthenticated user. As the user performs multiple tasks available to an unauthenticated user, the user eventually reaches a feature which requires authentication, which is the point where the user can choose to authenticate themselves. If a user gets authenticated, they get access to explore a bunch of new features in Bison. If the user chooses to not authenticate themselves, they can continue to browse through the features supported to unauthenticated users, illustrated in the first part of the diagram.
 
-#### 1.5 Sequence of functionality/calls trough Bison
+#### 1.5 Sequence of functionality/calls through Bison
 
 ![](images/813e3375-5d46-42eb-8c64-ecbe9018d4fe.png)
-_Figure 4 - Sequence diagram of Bison recieving GET request_
+_Figure 4 - Sequence diagram of Bison receiving GET request_
 
 The sequence diagram shows the calls made throughout the codebase during a common scenario: Visiting the site and filtering the public timeline by taxon. As the initial GET request reaches the PublicModel, the page delegates our request to ObservationService which calls into PostRepository to retrieve the taxon from the database, subsequently a branch is reached represented by the alt frame. If the taxon cannot be found or is invalid, we receive the plain paged observations. In the case we _do_ find the taxon, our observations are filtered through the dafny function.
 
@@ -116,7 +116,7 @@ Additionally we want to ensure that enough context is pulled before the AI decid
 
 For review we use our standard approach, as when we are developing features without the usage of AI. New features should not break the existing pipeline, they should be properly formatted, and they should preferably come with passing tests. Additionally code is always reviewed by another member of the group. In this case Noel wrote the initial prompt, reviewed the AI's thought process and work, then tested the implementation by running it in their browser. Afterwards Ken also reviewed the code through the PR and tested the implementation.
 
-## Process
+## 2. Process
 
 #### 2.1 Build, test, release, and deployment
 
@@ -199,7 +199,7 @@ dotnet run --project src/Bison.Razor
 Assuming the GitHub repository is already cloned and the code is on your machine. All you need to do is sit in the root of the repository, `BISON/`, then in the terminal type:
 
 ```bash
-dotnet test test/[testname]
+dotnet test tests/[testname]
 ```
 
 We have 4 different test suites, so replace [testname] with whichever one you want to run
@@ -213,21 +213,21 @@ All tests should run without any more work. Except for the Playwright tests, whi
 
 ```bash
 dotnet build tests/Bison.Playwright.Tests
-pwsh tests/Bison.Playwright.Tests/bin/Debug/net8.0/playwright.ps1 install chromium:
+pwsh tests/Bison.Playwright.Tests/bin/Debug/net8.0/playwright.ps1 install chromium
 ```
 
-Then running the test is the same as the example above. Furthermore, there are a few different launch settings for the playright tests, which can be seen in the [repositorys readme](https://github.com/ITU-BDSA2026-GROUP18/Bison/tree/main#playwright-tests-e2e-and-ui).
+Then running the test is the same as the example above. Furthermore, there are a few different launch settings for the playwright tests, which can be seen in the [repository's readme](https://github.com/ITU-BDSA2026-GROUP18/Bison/tree/main#playwright-tests-e2e-and-ui).
 
 - API tests are integration tests which uses a temporary database.
 - ObservationFilter tests are unit tests for the taxon filter.
-- Repository tests are a mix of unit and intergration tests.
+- Repository tests are a mix of unit and integration tests.
 - The playwright test are end to end, and ui tests.
 
-#### 3 Ethics
+## 3 Ethics
 
 #### 3.1 License
 
-We have decided on the MIT license, because its very commonplace in open source projects, and we support open source. If anyone can find use in our code and project we endorse it. Furthermore many of the used dependencies also use the MIT license.
+We have decided on the MIT license, because it's very commonplace in open source projects, and we support open source. If anyone can find use in our code and project we endorse it. Furthermore many of the used dependencies also use the MIT license.
 
 #### 3.2 LLMs, ChatGPT, CoPilot, and others
 
@@ -235,6 +235,6 @@ Throughout the project LLMs were made use of to both get a better grasp of the c
 
 The most common model involved in the process was Claude, it was often used in a pair programming-like fashion. Whenever directly generated code was in play, we attempted to prioritize getting more pairs of human eyes on it during the review process to validate the code's correctness. Various other LLMs including Copilot and ChatGPT, were also used sporadically during development for quick insight on subjects.
 
-Overall the use of LLMs made the proccess quicker, since new concepts/libraries where more easily implemented, with more in depth explanations from the LLMs context when given the bison projects source.
+Overall the use of LLMs made the process quicker, since new concepts/libraries were more easily implemented, with more in depth explanations from the LLMs context when given the bison projects source.
 
 ---
